@@ -54,7 +54,9 @@
 
 - MUST 블로그 글을 새로 쓰거나 고치면, 저장·발행 전에 `blog-post-reviewer` 서브에이전트(`.claude/agents/blog-post-reviewer.md`)로 리뷰하고 지적을 반영합니다.
 - MUST 기존 글의 관례를 따릅니다: 본문에 `# 제목`을 넣지 않음(화면이 제목을 따로 표시), 짧은 도입부로 시작, 한다체 일인칭, 짧은 문단, 표·Mermaid·코드로 설명, 대표 이미지 1장, `## 정리`로 마무리.
-- MUST 글을 쓰거나 다듬을 때 전역 `humanizer-sample` 스킬을 씁니다. 본문 샘플은 `humanizer/revised/`의 다듬은 글 2~3편 전체, 제목 샘플은 `humanizer/title-sample.txt`입니다. 샘플 바이트 수와 문장 통계 보고를 남깁니다.
+- MUST 글을 쓰거나 다듬을 때 전역 `humanizer-sample` 스킬을 씁니다. 본문 샘플은 `humanizer/revised/`의 다듬은 글 2~3편 전체이고, 그중 한 편은 말투 기준인 RevIQ 후기(`gwanggo-suikeul-wihan-reviq-jeongmal-gwaenchaneunga.mdx`)로 합니다. 제목 샘플은 `humanizer/title-sample.txt`입니다. 샘플 바이트 수와 문장 통계 보고를 남깁니다.
+- 말투는 옆 사람에게 경험을 말해 주듯 이어 쓰는 한다체입니다. 앞 문장이 다음 문장의 이유가 되게 「~해서」·「~했는데」·「그래서」로 잇고, 「~겠지 싶었다」처럼 생각·기대를 그대로 적어도 됩니다. 전후 예는 전역 `agy-tone-review` 스킬의 `references/voice-pairs.md`에 있습니다.
+- MUST `blog-post-reviewer` 검토를 반영한 뒤, 저장·발행 전에 전역 `agy-tone-review` 스킬로 Google AI(Neon)에게 문장 이어짐·말투·AI 티 리뷰를 받습니다. 내용 지적은 반영하지 않습니다. 제목·요약문도 같은 리뷰에 넣습니다.
 - MUST 글에 '주인', '주인님' 호칭, 계정 ID·내부 도메인·비밀값, 아직 고치지 않은 보안 취약점을 넣지 않습니다.
 
 ## PR Rules
