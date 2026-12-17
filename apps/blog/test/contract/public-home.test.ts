@@ -17,6 +17,8 @@ describe('GET /', () => {
     expect(html).toContain('<meta property="og:site_name" content="미온 블로그">');
     expect(html).toContain('<meta property="og:locale" content="ko_KR">');
     expect(html).not.toContain('name="keywords"');
+    expect(html).toContain('<meta name="google-adsense-account" content="ca-pub-9182336753138692">');
+    expect(html).toContain('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9182336753138692');
   });
 
   it('대표 글은 최신 발행 글, 최근 글은 나머지 최대 6편, 초안 제외', async () => {
@@ -26,6 +28,7 @@ describe('GET /', () => {
     expect(lead).toContain('href="/posts/second-post"');
     const latest = /<ol class="latest-list">([\s\S]*?)<\/ol>/.exec(html)![1]!;
     expect([...latest.matchAll(/<h3><a href="\/posts\/([^"]+)"/g)].map((m) => m[1])).toEqual(['first-post', 'extra-0', 'extra-1', 'extra-2', 'extra-3', 'extra-4']);
+    expect(latest).toContain('class="latest-excerpt"');
     expect(html).not.toContain('draft-post');
   });
 

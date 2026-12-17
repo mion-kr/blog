@@ -14,7 +14,6 @@ if (document.querySelector('[data-posts-filter]') && input && select) {
     timer = window.setTimeout(() => go({ search: input.value }), 500);
   });
   select.addEventListener('change', () => {
-    // 'Most Liked'는 준비 중이라 최신순으로 대체한다.
     const preset = select.value;
     go(preset === 'viewed' ? { sort: 'viewCount', order: 'desc', sortPreset: preset } : { sort: 'publishedAt', order: 'desc', sortPreset: preset });
   });

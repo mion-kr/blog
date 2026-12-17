@@ -1,0 +1,65 @@
+---
+import Site from '../layouts/Site.astro';
+import Seo from '../components/Seo.astro';
+import styles from '../styles/about.module.css';
+import { siteUrl } from '../server/env';
+
+const base = siteUrl();
+---
+<Site>
+  <Seo
+    slot="head"
+    title="문의 | Mion's Blog"
+    description="Mion's Blog에 글 정정 제안, 기술 질문, 협업·광고 문의, 개인정보 관련 요청을 보내는 방법을 안내합니다."
+    canonical={`${base}/contact`}
+    og={{ type: 'website', url: `${base}/contact`, image: `${base}/og/about.png`, imageWidth: 1200, imageHeight: 630, imageAlt: "Mion's Blog 문의 페이지 OG 이미지" }}
+  />
+  <main id="main" class={styles.root}>
+    <header class="page-head">
+      <div class="container">
+        <h1>문의</h1>
+        <p class="lead">글의 오류 정정, 기술 질문, 협업 및 개인정보 관련 요청은 이메일로 받고 있습니다.</p>
+      </div>
+    </header>
+    <div class="container about">
+      <section class="about-row" aria-labelledby="contact-email">
+        <h2 id="contact-email">이메일</h2>
+        <div class="about-body">
+          <p>운영자(미온)에게 직접 전달되는 공식 연락처입니다. 확인 후 순차적으로 답변합니다.</p>
+          <div class="actions">
+            <a class="btn" href="mailto:contact@mion-space.dev">contact@mion-space.dev</a>
+            <a class="btn" href="https://github.com/mion-kr" target="_blank" rel="noopener noreferrer">GitHub →</a>
+          </div>
+        </div>
+      </section>
+      <section class="about-row" aria-labelledby="contact-topics">
+        <h2 id="contact-topics">받을 수 있는 문의</h2>
+        <ul class="about-body rows">
+          <li>
+            <h3>글 오류 정정 및 근거 보완</h3>
+            <p>잘못된 설명이나 바뀐 공식 문서 내용을 발견하셨다면 글 주소(URL)와 해당 문장, 참고 자료를 함께 보내주세요. 확인 후 글에 반영합니다.</p>
+          </li>
+          <li>
+            <h3>기술 질문 및 피드백</h3>
+            <p>블로그에 다룬 AI 개발 워크플로우, 백엔드 설계, 인프라 운영 주제에 대한 질문이나 의견을 편하게 보내실 수 있습니다.</p>
+          </li>
+          <li>
+            <h3>저작권·개인정보 및 기타 요청</h3>
+            <p>권리 침해 신고나 개인정보 열람·삭제 요청은 <a href="/privacy-policy">개인정보처리방침</a>과 <a href="/terms">이용약관</a>에 따라 확인 후 처리합니다.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="about-row" aria-labelledby="contact-links">
+        <h2 id="contact-links">함께 보기</h2>
+        <div class="about-body">
+          <p>블로그 운영 기준과 작성자 소개는 소개 페이지에서, 개인정보 처리 기준은 방침 페이지에서 확인할 수 있습니다.</p>
+          <div class="actions">
+            <a class="btn" href="/about">블로그 소개 →</a>
+            <a class="btn" href="/privacy-policy">개인정보처리방침 →</a>
+            <a class="btn" href="/terms">이용약관 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</Site>

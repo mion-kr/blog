@@ -36,6 +36,7 @@ export function staticSitemapEntries(siteUrl: string): SitemapEntry[] {
     { url: `${siteUrl}/`, priority: 1.0, changeFrequency: 'daily' },
     { url: `${siteUrl}/posts`, priority: 0.8, changeFrequency: 'daily' },
     { url: `${siteUrl}/about`, priority: 0.5, changeFrequency: 'monthly' },
+    { url: `${siteUrl}/contact`, priority: 0.4, changeFrequency: 'monthly' },
     { url: `${siteUrl}/terms`, priority: 0.3, changeFrequency: 'monthly' },
     { url: `${siteUrl}/privacy-policy`, priority: 0.3, changeFrequency: 'monthly' },
   ];

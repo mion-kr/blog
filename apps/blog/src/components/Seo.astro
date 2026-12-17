@@ -6,15 +6,15 @@ export interface Props {
   canonical?: string;
   robots?: 'index' | 'index-basic' | 'noindex' | 'noindex-nofollow' | 'noindex-follow';
   og?: { type: 'website' | 'article'; url?: string; image?: string; imageAlt?: string; imageWidth?: number; imageHeight?: number; siteName?: string; locale?: string; publishedTime?: string; modifiedTime?: string; authors?: string[]; tags?: string[] } | null;
-  keywords?: boolean;
+  keywords?: string[] | false;
 }
-const { title, description, canonical, robots = 'index', og = null, keywords = true } = Astro.props;
+const { title, description, canonical, robots = 'index', og = null, keywords = false } = Astro.props;
 ---
 <title>{title}</title>
 {description && <meta name="description" content={description} />}
 <meta name="application-name" content="미온 블로그" />
 <meta name="author" content="Mion" />
-{keywords && <meta name="keywords" content="블로그,개발,Next.js,TypeScript,프론트엔드" />}
+{Array.isArray(keywords) && keywords.length > 0 && <meta name="keywords" content={keywords.join(',')} />}
 <meta name="creator" content="Mion" />
 {(robots === 'index' || robots === 'index-basic') && <meta name="robots" content="index, follow" />}
 {robots === 'index' && <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />}

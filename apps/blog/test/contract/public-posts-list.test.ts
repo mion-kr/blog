@@ -15,7 +15,7 @@ describe('GET /posts', () => {
     await seedBasic();
   });
 
-  it('기본: 발행 글만 publishedAt 내림차순, 색인 허용, canonical /posts', async () => {
+  it('기본: 발행 글만 publishedAt 내림차순, 색인 허용, canonical /posts, AdSense 태그 포함 및 Most Liked 없음', async () => {
     const { status, html } = await page('');
     expect(status).toBe(200);
     expect(titles(html)).toEqual(['second-post', 'first-post']);
@@ -23,6 +23,10 @@ describe('GET /posts', () => {
     expect(html).toContain('<meta name="robots" content="index, follow">');
     expect(html).toContain('<link rel="canonical" href="http://localhost:4321/posts">');
     expect(html).toContain('<meta property="og:image" content="http://localhost:4321/og/blog.png">');
+    expect(html).toContain('<meta name="google-adsense-account" content="ca-pub-9182336753138692">');
+    expect(html).toContain('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9182336753138692');
+    expect(html).not.toContain('Most Liked');
+    expect(html).not.toContain('준비 중이에요');
   });
 
   it('목록 줄: 요약 없으면 대체 문구, 조회수, 읽는 시간, 태그 최대 3개', async () => {
@@ -33,11 +37,13 @@ describe('GET /posts', () => {
     expect(html).toContain('<a class="chip" href="/posts?tagSlug=ai">AI</a>');
   });
 
-  it('필터가 붙으면 noindex, follow + canonical /posts', async () => {
+  it('필터가 붙으면 noindex, follow + canonical /posts + AdSense 태그 없음', async () => {
     const { html } = await page('?categorySlug=development');
     expect(html).toContain('<meta name="robots" content="noindex, follow">');
     expect(html).toContain('<link rel="canonical" href="http://localhost:4321/posts">');
     expect(html).toContain('필터 적용됨');
+    expect(html).not.toContain('adsbygoogle');
+    expect(html).not.toContain('google-adsense-account');
   });
 
   it('카테고리·태그 필터와 별칭(category, tag), 없는 slug는 빈 목록', async () => {

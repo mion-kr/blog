@@ -1,9 +1,14 @@
 ---
 import Base from './Base.astro';
 import editorial from '../styles/editorial.module.css';
+import { ADSENSE_CLIENT, ADSENSE_SCRIPT_SRC } from '../lib/adsense';
 
-export interface Props { activePath?: '/' | '/posts' | '/about' }
-const { activePath } = Astro.props;
+export interface Props {
+  activePath?: '/' | '/posts' | '/about';
+  /** 공개 색인 콘텐츠 화면(홈·기본 목록·글 상세)에서만 AdSense 연결 코드를 싣는다(MID-679). */
+  adsense?: boolean;
+}
+const { activePath, adsense = false } = Astro.props;
 const navigation = [
   { href: '/', label: 'Home' },
   { href: '/posts', label: 'Posts' },
@@ -13,7 +18,15 @@ const viewer = Astro.locals.viewer;
 const year = new Date().getFullYear();
 ---
 <Base>
-  <slot name="head" slot="head" />
+  <Fragment slot="head">
+    <slot name="head" />
+    {adsense && (
+      <>
+        <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
+        <script is:inline async src={ADSENSE_SCRIPT_SRC} crossorigin="anonymous"></script>
+      </>
+    )}
+  </Fragment>
   <div class={editorial.root}>
     <header class="nav">
       <div class="container nav-in">
@@ -35,6 +48,7 @@ const year = new Date().getFullYear();
         <div class="foot-row">
           <small>© {year} Mion’s Blog. All rights reserved.</small>
           <nav class="foot-links" aria-label="푸터 네비게이션">
+            <a href="/contact">문의</a>
             <a href="/terms">이용약관</a>
             <a href="/privacy-policy">개인정보처리방침</a>
             <a href="https://github.com/mion-kr" target="_blank" rel="noopener noreferrer">GitHub</a>

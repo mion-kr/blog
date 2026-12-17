@@ -16,6 +16,7 @@ if (!found) Astro.response.status = 404;
 const base = siteUrl();
 const url = `${base}/posts/${slug}`;
 const viewCount = viewed?.viewCount ?? 0;
+const navigation = viewed?.navigation ?? { prev: null, next: null, related: [] };
 const bodyHtml = found ? await renderPostHtml(found.content) : '';
 const description = found ? (found.excerpt ?? `${found.title}에 대한 Mion의 기술 블로그 포스트입니다.`) : '';
 const displayDate = found ? (found.publishedAt ?? found.createdAt) : new Date(0);
@@ -36,9 +37,9 @@ const jsonLd = found && {
 };
 ---
 {!found ? <PostNotFound /> : (
-<Site activePath="/posts">
+<Site activePath="/posts" adsense>
   <Fragment slot="head">
-    <Seo title={`${found.title} | Mion Blog`} description={description} canonical={url}
+    <Seo title={`${found.title} | Mion Blog`} description={description} canonical={url} keywords={found.tags.map((t) => t.name)}
       og={{ type: 'article', url, publishedTime: displayDate.toISOString(), modifiedTime: found.updatedAt.toISOString(), authors: [found.author.name], tags: found.tags.map((t) => t.name),
         image: found.coverImage ?? undefined, imageWidth: found.coverImage ? 1200 : undefined, imageHeight: found.coverImage ? 630 : undefined, imageAlt: found.coverImage ? found.title : undefined }} />
   </Fragment>
@@ -84,6 +85,54 @@ const jsonLd = found && {
               <span class="sr-only" aria-live="polite"></span>
             </button>
           </footer>
+          <aside class="post-author" aria-labelledby="post-author-h">
+            <h2 id="post-author-h">{found.author.name}</h2>
+            <p>AI 코딩 에이전트를 활용한 웹 서비스 설계, 백엔드 아키텍처, Cloudflare·AWS 인프라 운영 경험을 직접 부딪히며 기록합니다.</p>
+            <div class="post-author-links">
+              <a href="/about">블로그 소개</a>
+              <a href="/contact">오류 정정·문의</a>
+              <a href="/posts">전체 글 보기</a>
+            </div>
+          </aside>
+          {(navigation.prev || navigation.next) && (
+            <nav class="post-pager" aria-label="이전 글과 다음 글">
+              <div>
+                {navigation.prev && (
+                  <a href={`/posts/${navigation.prev.slug}`}>
+                    <span class="meta">← 이전 글</span>
+                    <strong>{navigation.prev.title}</strong>
+                  </a>
+                )}
+              </div>
+              <div class="post-pager-next">
+                {navigation.next && (
+                  <a href={`/posts/${navigation.next.slug}`}>
+                    <span class="meta">다음 글 →</span>
+                    <strong>{navigation.next.title}</strong>
+                  </a>
+                )}
+              </div>
+            </nav>
+          )}
+          {navigation.related.length > 0 && (
+            <section class="post-related" aria-labelledby="post-related-h">
+              <h2 id="post-related-h">함께 읽을 글</h2>
+              <ul>
+                {navigation.related.map((item) => {
+                  const dt = item.publishedAt ?? item.createdAt;
+                  return (
+                    <li>
+                      <a href={`/posts/${item.slug}`}>
+                        <strong>{item.title}</strong>
+                        {item.excerpt && <p>{item.excerpt}</p>}
+                        <time class="meta num" datetime={dt.toISOString()}>{formatKoreanNumericDate(dt)}</time>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
     </article>

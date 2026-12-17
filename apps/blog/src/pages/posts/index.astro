@@ -40,7 +40,7 @@ if (notFound) Astro.response.status = 404;
 
 const hasActiveFilters = Boolean(query.search || query.categorySlug || query.tagSlug);
 const presetParam = params.get('sortPreset');
-const sortPreset = presetParam === 'latest' || presetParam === 'viewed' || presetParam === 'liked' ? presetParam : query.sort === 'viewCount' ? 'viewed' : 'latest';
+const sortPreset = presetParam === 'latest' || presetParam === 'viewed' ? presetParam : query.sort === 'viewCount' ? 'viewed' : 'latest';
 const activeCategory = params.get('categorySlug') ?? params.get('category') ?? '';
 const activeTag = params.get('tagSlug') ?? params.get('tag') ?? '';
 
@@ -57,7 +57,7 @@ const hasPrev = query.page > 1;
 const hasNext = query.page < totalPages;
 ---
 {notFound ? <GlobalNotFound /> : (
-<Site activePath="/posts">
+<Site activePath="/posts" adsense={indexable && !error && result.items.length > 0}>
   <Seo slot="head" title={title} description={DESCRIPTION} canonical={`${base}${canonicalPath}`} robots={indexable ? 'index' : 'noindex-follow'}
     og={{ type: 'website', url: `${base}${canonicalPath}`, image: `${base}/og/blog.png`, imageWidth: 1200, imageHeight: 630, imageAlt: 'Mion 기술 블로그 포스트 목록 공유 이미지' }} />
   <main id="main" class={styles.root}>
@@ -82,11 +82,9 @@ const hasNext = query.page < totalPages;
                 <select id="sort">
                   <option value="latest" selected={sortPreset === 'latest'}>Latest Updates</option>
                   <option value="viewed" selected={sortPreset === 'viewed'}>Most Viewed</option>
-                  <option value="liked" selected={sortPreset === 'liked'}>Most Liked</option>
                 </select>
               </div>
             </div>
-            {sortPreset === 'liked' && <p class="note" role="status">Most Liked는 준비 중이에요. 최신순으로 표시합니다.</p>}
             {hasActiveFilters && (
               <div class="note"><span role="status">필터 적용됨</span><a class="btn" href="/posts">Reset</a></div>
             )}
