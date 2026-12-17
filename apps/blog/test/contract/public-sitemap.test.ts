@@ -9,7 +9,7 @@ describe('GET /sitemap.xml', () => {
     await seedBasic();
   });
 
-  it('이관 전 형식: 고정 경로 5개 + 발행 글(updatedAt), 초안 제외', async () => {
+  it('고정 경로 6개(문의 포함) + 발행 글(updatedAt), 초안 제외', async () => {
     const res = await fetchPage('/sitemap.xml');
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toContain('application/xml');
@@ -30,6 +30,11 @@ describe('GET /sitemap.xml', () => {
 <loc>http://localhost:4321/about</loc>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
+</url>
+<url>
+<loc>http://localhost:4321/contact</loc>
+<changefreq>monthly</changefreq>
+<priority>0.4</priority>
 </url>
 <url>
 <loc>http://localhost:4321/terms</loc>
@@ -56,6 +61,6 @@ describe('GET /sitemap.xml', () => {
     const db = env.DB;
     await db.batch(Array.from({ length: 60 }, (_, i) => db.prepare("INSERT INTO posts (id,title,slug,content,published,category_id,author_id,created_at,updated_at,published_at) VALUES (?,?,?,'c',1,?,?,?,?,?)").bind(`s${i}`, `t${i}`, `s-${i}`, '01900000-0000-7000-8000-0000000000c1', '01900000-0000-7000-8000-000000000001', T0, T0, T0)));
     const xml = await (await fetchPage('/sitemap.xml')).text();
-    expect(xml.match(/<url>/g)).toHaveLength(5 + 62);
+    expect(xml.match(/<url>/g)).toHaveLength(6 + 62);
   });
 });

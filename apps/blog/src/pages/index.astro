@@ -39,7 +39,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${base}#organization`, name: "Mion's Blog", url: base, logo: { '@type': 'ImageObject', url: `${base}/favicon.ico` }, description: `${stats.posts}개의 포스트와 ${stats.categories}개 카테고리, ${stats.tags}개 태그를 운영하는 기술 블로그입니다.` },
 ];
 ---
-<Site activePath="/">
+<Site activePath="/" adsense>
   <Seo slot="head" title={TITLE} description={DESCRIPTION} canonical={base} keywords={false}
     og={{ type: 'website', url: base, siteName: SITE_NAME, locale: 'ko_KR', image: `${base}/og/blog.png`, imageWidth: 1200, imageHeight: 630, imageAlt: 'Mion 기술 블로그 공유 이미지' }} />
   <main id="main" class={styles.root}>
@@ -83,6 +83,7 @@ const jsonLd = [
                 </figure>
                 <div>
                   <h3><a href={`/posts/${post.slug}`}>{post.title}</a></h3>
+                  <p class="latest-excerpt">{summaryExcerpt(post)}</p>
                   <div class="meta">
                     <span>{post.category.name}</span>
                     <span class="num">{formatKoreanMonthDay(post.publishedAt ?? post.createdAt)}</span>

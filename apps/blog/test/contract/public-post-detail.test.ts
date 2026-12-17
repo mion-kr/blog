@@ -30,6 +30,12 @@ describe('GET /posts/{slug}', () => {
     expect(html).toContain('<meta property="og:type" content="article">');
     expect(html).toContain('<meta name="description" content="첫 글 요약">');
     expect(html).toContain('Copy Link');
+    expect(html).toContain('<meta name="google-adsense-account" content="ca-pub-9182336753138692">');
+    expect(html).toContain('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9182336753138692');
+    expect(html).toContain('class="post-author"');
+    expect(html).toContain('class="post-pager"');
+    expect(html).toContain('href="/posts/second-post"');
+    expect(html).toContain('class="post-related"');
   });
 
   it('JSON-LD BlogPosting은 < 를 \\u003c로 이스케이프한다', async () => {
@@ -60,6 +66,8 @@ describe('GET /posts/{slug}', () => {
       expect(html).toContain('포스트를 찾을 수 없습니다');
       expect(html).toContain('<meta name="robots" content="noindex">');
       expect(html).toContain('<title>페이지를 찾을 수 없습니다 | Mion&#39;s Blog</title>');
+      expect(html).not.toContain('adsbygoogle');
+      expect(html).not.toContain('google-adsense-account');
     }
     expect((await views(ids.draft))?.view_count).toBe(0);
   });

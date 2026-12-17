@@ -5,17 +5,26 @@ import { fetchPage } from '../helpers/seed';
 describe('정적 페이지', () => {
   for (const [path, title, canonical] of [
     ['/about', "블로그 소개 | Mion&#39;s Blog", '/about'],
+    ['/contact', "문의 | Mion&#39;s Blog", '/contact'],
     ['/terms', "이용약관 | Mion&#39;s Blog", '/terms'],
     ['/privacy-policy', "개인정보처리방침 | Mion&#39;s Blog", '/privacy-policy'],
   ] as const) {
-    it(`${path} 200, 제목·canonical`, async () => {
+    it(`${path} 200, 제목·canonical, AdSense 태그 없음`, async () => {
       const res = await fetchPage(path);
       expect(res.status).toBe(200);
       const html = await res.text();
       expect(html).toContain(`<title>${title}</title>`);
       expect(html).toContain(`<link rel="canonical" href="http://localhost:4321${canonical}">`);
+      expect(html).not.toContain('adsbygoogle');
+      expect(html).not.toContain('google-adsense-account');
     });
   }
+
+  it('/contact는 문의 이메일과 푸터 링크를 제공한다', async () => {
+    const html = await (await fetchPage('/contact')).text();
+    expect(html).toContain('href="mailto:contact@mion-space.dev"');
+    expect(html).toContain('<a href="/contact">문의</a>');
+  });
 
   it('/about "이 사이트는"은 지금 구성만 짧게 말하고 내부 운영 정보를 담지 않는다', async () => {
     const html = await (await fetchPage('/about')).text();
