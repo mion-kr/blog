@@ -95,6 +95,12 @@
   border-bottom: var(--rule-hair) solid var(--color-rule-2);
   color: var(--color-ink);
 }
+.root .prose :global(th[align='right']) {
+  text-align: right;
+}
+.root .prose :global(th[align='center']) {
+  text-align: center;
+}
 .root .prose :global(td) {
   padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
   border-bottom: var(--rule-hair) solid var(--color-rule);
