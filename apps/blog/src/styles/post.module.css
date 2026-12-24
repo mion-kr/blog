@@ -352,6 +352,15 @@
 .root :global(.callout > div > * + *) {
   margin-top: var(--space-xs);
 }
+/* --measure는 ch 단위라 글자 크기를 본문(.prose)과 맞춰야 폭이 같습니다. */
+.root :global(.post-tags),
+.root :global(.post-author),
+.root :global(.post-pager),
+.root :global(.post-related) {
+  font-size: 1.0625rem;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
 .root :global(.post-author) {
   margin-top: var(--space-2xl);
   padding: var(--space-lg);
@@ -405,10 +414,14 @@
 .root :global(.post-pager-next) {
   text-align: right;
 }
+.root :global(.post-pager-next .meta) {
+  justify-content: flex-end;
+}
 .root :global(.post-related) {
   margin-top: var(--space-2xl);
 }
 .root :global(.post-related h2) {
+  max-width: none;
   font-size: var(--text-title);
   padding-bottom: var(--space-sm);
   border-bottom: var(--rule-heavy) solid var(--color-ink);
@@ -449,5 +462,8 @@
   }
   .root :global(.post-pager-next) {
     text-align: left;
+  }
+  .root :global(.post-pager-next .meta) {
+    justify-content: flex-start;
   }
 }
